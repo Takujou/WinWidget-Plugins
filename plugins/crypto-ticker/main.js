@@ -48,7 +48,7 @@ function load() {
   if (!loading) {
     storage.set("attempted", Date.now());
     loading = fetchMarket()
-      .catch((error) => storage.set("error", `网络错误：${String(error?.message ?? error).slice(0, 40)}`))
+      .catch((error) => storage.set("error", `Network error: ${String(error?.message ?? error).slice(0, 40)}`))
       .finally(() => (loading = null));
   }
   return loading;
@@ -58,7 +58,7 @@ async function fetchMarket() {
   const response = await fetch(URL, { headers: { accept: "application/json" } });
   if (!response.ok) {
     // Rate-limited or down: the last prices stay up, marked with the error.
-    storage.set("error", response.status === 429 ? "请求太频繁，稍后重试" : `CoinGecko ${response.status}`);
+    storage.set("error", response.status === 429 ? "Rate limit exceeded. Try again later." : `CoinGecko ${response.status}`);
     return;
   }
   const list = await response.json();
@@ -79,7 +79,7 @@ async function fetchMarket() {
 
 function status() {
   const error = storage.get("error");
-  if (error) return Text(`更新失败：${error}`, { size: 11, color: "red" });
+  if (error) return Text(`Update failed: ${error}`, { size: 11, color: "red" });
   const updated = storage.get("updated");
   return Text(updated ? `${format.time(new Date(updated))} 更新 · CoinGecko` : "正在获取…", { size: 11, color: "faint" });
 }
