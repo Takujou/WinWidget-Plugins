@@ -1,0 +1,13 @@
+id = "game-of-life"
+name = "生命游戏"
+version = "1.0.0"
+author = "WinWidget"
+description = "康威生命游戏：细胞按规则繁衍和消亡，每秒四代。点一下重新播种。"
+api_version = 1
+entry = "main.js"
+
+[[widgets]]
+key = "life"
+name = "生命游戏"
+description = "会自己演化的细胞，带代数和存活数"
+sizes = ["large", "small", "medium"]

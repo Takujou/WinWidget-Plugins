@@ -1,0 +1,13 @@
+id = "game-2048"
+name = "2048"
+version = "1.0.0"
+author = "WinWidget"
+description = "桌面上的 2048：方向按钮移动方块，记录最高分。"
+api_version = 1
+entry = "main.js"
+
+[[widgets]]
+key = "board"
+name = "2048"
+description = "4×4 棋盘，带分数和最高分"
+sizes = ["large", "tower"]

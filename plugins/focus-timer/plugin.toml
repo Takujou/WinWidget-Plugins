@@ -1,0 +1,13 @@
+id = "focus-timer"
+name = "专注计时"
+version = "1.0.0"
+author = "WinWidget"
+description = "番茄钟：专注计时，记录每天专注了几轮。"
+api_version = 1
+entry = "main.js"
+
+[[widgets]]
+key = "timer"
+name = "专注计时"
+description = "圆环倒计时，开始、暂停、重置"
+sizes = ["small", "tiny", "medium", "large"]

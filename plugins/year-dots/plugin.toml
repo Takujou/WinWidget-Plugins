@@ -1,0 +1,14 @@
+id = "year-dots"
+name = "年度进度"
+version = "1.0.0"
+author = "WinWidget"
+description = "一年 365 个点：过去的日子点亮，今天高亮，看一眼就知道今年过了多少。"
+api_version = 1
+entry = "main.js"
+
+[[widgets]]
+key = "year"
+name = "年度进度"
+description = "每月一行的点阵日历和今年的进度"
+sizes = ["large", "medium", "small", "tower"]
+refresh = 600

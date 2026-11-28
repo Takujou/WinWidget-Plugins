@@ -1,0 +1,18 @@
+id = "crypto-ticker"
+name = "加密货币行情"
+version = "1.0.0"
+author = "WinWidget"
+description = "比特币、以太坊、Solana 的实时价格和 7 天走势，数据来自 CoinGecko。"
+api_version = 1
+entry = "main.js"
+
+[[widgets]]
+key = "ticker"
+name = "行情"
+description = "价格、24 小时涨跌和 7 天走势"
+sizes = ["medium", "small", "large"]
+refresh = 120
+
+[permissions]
+net = ["api.coingecko.com"]
+open = true
